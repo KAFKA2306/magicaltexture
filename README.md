@@ -9,8 +9,6 @@ app_file: app.py
 pinned: false
 ---
 
-https://k4fka-magicaltexture.hf.space
-https://kafka2306.github.io/magicaltexture/
 https://github.com/KAFKA2306/magicaltexture/blob/main/docs/business.md
 https://github.com/KAFKA2306/magicaltexture/issues/new?title=%E5%88%B6%E4%BD%9C%E7%9B%B8%E8%AB%87
 
@@ -21,6 +19,17 @@ https://github.com/KAFKA2306/magicaltexture/issues/new?title=%E5%88%B6%E4%BD%9C%
 **瞳の色を変えたいだけなのに、元の明るさ・影・透明感まで壊したくない。**
 
 `magicaltexture` は、元テクスチャと白黒maskを使って虹彩だけをrecolorし、**元の陰影を残しながら「どこを・どの程度変えたか」を自分で調整できるWeb tool**です。
+
+## 公開先と現在の利用状況（2026-11-28確認）
+
+この2つのURLは役割が異なります。
+
+- [GitHub Pagesの公開ガイド](https://kafka2306.github.io/magicaltexture/) — 手順や仕様を読むためのドキュメントです。2026-11-28の確認ではHTTP 200でした。画像を処理するWebアプリではありません。
+- [Hugging Face SpaceのWebアプリ](https://k4fka-magicaltexture.hf.space/) — 画像を処理するアプリです。2026-11-28の確認ではHTTP 503で利用できませんでした。Spaceの公開runtime情報は`RUNTIME_ERROR`を示し、Python 3.13でGradioが`pydub`を読み込む際に`audioop`と`pyaudioop`の両方が見つからず起動に失敗しています。
+
+Spaceの復旧までは、下記の[ローカル実行](#local-run)を利用してください。ローカル環境のPythonと依存関係は`requirements.txt`を使って準備します。
+
+`.github/workflows/deploy.yml`は、現在テスト成功後に`main`またはtagからSpaceへアップロードして再起動します。SpaceのPython・Gradio・pydubの互換性を直すまでは、この自動配布が同じ起動エラーを再発させる可能性があります。この変更ではpush/tagによる自動配布を止め、`main`からの`workflow_dispatch`だけにします。再開前にSpaceとCIのPython/依存関係を揃え、Space起動を確認してください。
 
 ## Vision
 
@@ -180,11 +189,16 @@ lilToon property nameやbehaviorはversionで変わり得るため、使用versi
 
 ## Local run
 
+現在HF Spaceは停止中のため、ローカルで使う場合はリポジトリのルートで実行します。CIと同じPython 3.11を使う例です。
+
 ```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 python app.py
 ```
 
-実際のPython version / dependencyはSpace設定とrepositoryのdependency filesを正とします。
+起動後、Gradioが表示するローカルURLを開いてください。依存関係は`requirements.txt`を正とします。CIのPython 3.11とSpaceのPython 3.13は実行環境が異なるため、Spaceの復旧を確認するまでは公開アプリが動作するとはみなさないでください。
 
 ## Done
 

@@ -2,6 +2,14 @@
 
 Welcome to **Magical Texture**, the ultimate tool for transforming eye textures with beautiful pastel colors! Whether you're a game developer, avatar creator, VTuber, or digital artist, our tool makes it easy to create stunning eye color variations.
 
+## 公開先の案内（2026-11-28確認）
+
+- [GitHub Pagesのガイド](https://kafka2306.github.io/magicaltexture/)は使い方や仕様のドキュメントです（確認時HTTP 200）。ブラウザ上で画像を処理するアプリではありません。
+- [Hugging Face Spaceのアプリ](https://k4fka-magicaltexture.hf.space/)は確認時HTTP 503で停止していました。公開runtime情報ではPython 3.13上でGradioから`pydub`を読み込む際、`audioop`と`pyaudioop`が見つからず起動できない状態です。
+- Spaceが復旧するまでは[READMEのローカル実行手順](https://github.com/KAFKA2306/magicaltexture#local-run)を使ってください。
+
+Spaceへの自動配布は互換性を確認するまで停止し、`main`からの手動workflow実行に限定しています。
+
 ## ✨ Features
 
 - **9 Beautiful Pastel Colors** - From soft aqua dreams to deep ocean blues
