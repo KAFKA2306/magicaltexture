@@ -156,7 +156,9 @@ jobs:
   deploy:
     name: Deploy to HuggingFace Spaces
     needs: test
-    if: success() && (github.ref_name == 'main' || startsWith(github.ref, 'refs/tags/'))
+    # Keep Space deployment manual while its current Python 3.13 runtime fails
+    # to import pydub/audioop. Re-enable only after a compatible runtime is verified.
+    if: success() && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     steps:

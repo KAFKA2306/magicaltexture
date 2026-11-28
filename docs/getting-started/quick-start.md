@@ -2,6 +2,10 @@
 
 Get up and running with Magical Texture in just a few minutes! This guide will walk you through creating your first colored eye texture.
 
+> **公開先の状態（2026-11-28確認）:** [GitHub Pages](https://kafka2306.github.io/magicaltexture/)はガイド（HTTP 200）、[Hugging Face Space](https://k4fka-magicaltexture.hf.space/)は画像処理アプリ（HTTP 503）です。SpaceはPython 3.13上で`pydub`が`audioop`をimportできず停止しています。復旧までは[READMEのローカル実行手順](https://github.com/KAFKA2306/magicaltexture#local-run)を利用してください。
+
+このページのブラウザー操作手順は、起動中のアプリを対象にしています。公開Spaceが停止している間は、ローカルでアプリを起動してから手順を進めてください。
+
 ## What You'll Need
 
 Before we start, make sure you have:
